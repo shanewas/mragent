@@ -57,6 +57,17 @@ class _RerankLLM(Protocol):
 
 def _to_matrix(vectors: Sequence[Any]) -> np.ndarray:
     """Coerce a sequence of vectors (np.ndarrays, lists, or None) into 2-D float32."""
+    # Accept either a Sequence of per-row vectors OR a 2-D ndarray. Normalise
+    # to a list of 1-D arrays so the per-row branch is uniform.
+    if isinstance(vectors, np.ndarray):
+        if vectors.ndim == 1:
+            vectors = [vectors]
+        else:
+            vectors = [vectors[i] for i in range(vectors.shape[0])]
+    elif vectors is None or len(vectors) == 0:
+        return np.zeros((0, 0), dtype=np.float32)
+    else:
+        vectors = list(vectors)
     if not vectors:
         return np.zeros((0, 0), dtype=np.float32)
     rows: List[np.ndarray] = []

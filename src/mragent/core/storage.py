@@ -34,7 +34,7 @@ import sqlite3
 import time
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 import numpy as np
 from pydantic import BaseModel, Field
@@ -509,12 +509,23 @@ class StorageConfig(BaseModel):
     db_path: str = Field(default_factory=_default_db_path)
 
 
-def make_storage(config: Optional[StorageConfig] = None) -> Storage:
-    """Return a :class:`Storage` instance based on *config*."""
-    cfg = config or StorageConfig()
-    backend = (cfg.backend or "sqlite").lower()
+def make_storage(config: Optional[Union[str, "StorageConfig"]] = None) -> Storage:
+    """Return a :class:`Storage` instance based on *config*.
+
+    Accepts either a :class:`StorageConfig` instance **or** a string
+    (``db_path``) — when a string is passed, the in-memory backend is
+    used if the string equals ``":memory:"`` (or is empty), otherwise
+    SQLite at that path.
+    """
+    if config is None:
+        return MemoryStorage()
+    if isinstance(config, str):
+        if config == ":memory:" or config == "":
+            return MemoryStorage()
+        return SQLiteStorage(config)
+    backend = (config.backend or "sqlite").lower()
     if backend == "sqlite":
-        return SQLiteStorage(cfg.db_path)
+        return SQLiteStorage(config.db_path)
     if backend in ("memory", "mem", "dict"):
         return MemoryStorage()
-    raise ValueError(f"unknown storage backend: {cfg.backend!r}")
+    raise ValueError(f"unknown storage backend: {config.backend!r}")

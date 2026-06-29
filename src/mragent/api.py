@@ -271,27 +271,49 @@ class Memory:
         scored: List[MemoryHit] = []
         q_tokens = set(_tokens(query))
         for ev in candidates:
-            emb = ev.embedding
+            emb_obj = getattr(ev, "embedding", None)
+            if emb_obj is None and isinstance(ev, dict):
+                emb_obj = ev.get("embedding")
+            # Rehydrate ndarray-tagged dicts from the SQLite round-trip.
+            if isinstance(emb_obj, dict) and emb_obj.get("__ndarray__"):
+                import base64
+                shape = tuple(emb_obj["shape"])
+                raw = base64.b64decode(emb_obj["data_b64"]) if "data_b64" in emb_obj else emb_obj["data"]
+                emb_obj = np.frombuffer(raw, dtype=np.float32).reshape(shape)
             sim = 0.0
-            if emb is not None and q_emb is not None:
-                # ev.embedding may be a list (from JSON) or ndarray.
-                arr = np.asarray(emb, dtype=np.float32)
+            if emb_obj is not None and q_emb is not None:
+                arr = np.asarray(emb_obj, dtype=np.float32)
                 q = np.asarray(q_emb, dtype=np.float32)
                 denom = float(np.linalg.norm(arr) * np.linalg.norm(q))
                 if denom > 1e-12:
                     sim = float(np.dot(arr, q) / denom)
-            ev_tokens = set(_tokens(ev.text or ""))
+            ev_text = getattr(ev, "text", None)
+            if ev_text is None and isinstance(ev, dict):
+                ev_text = ev.get("text", "")
+            ev_status = getattr(ev, "status", None)
+            if ev_status is None and isinstance(ev, dict):
+                ev_status = ev.get("status", "confirmed")
+            ev_tag = getattr(ev, "tag", None)
+            if ev_tag is None and isinstance(ev, dict):
+                ev_tag = ev.get("tag")
+            ev_meta = getattr(ev, "metadata", None)
+            if ev_meta is None and isinstance(ev, dict):
+                ev_meta = ev.get("metadata") or {}
+            ev_id = getattr(ev, "event_id", None)
+            if ev_id is None and isinstance(ev, dict):
+                ev_id = ev.get("event_id")
+            ev_tokens = set(_tokens(ev_text or ""))
             overlap = len(q_tokens & ev_tokens) * 0.05
             score = sim + overlap
             if score > 0:
                 scored.append(
                     MemoryHit(
-                        memory_id=ev.event_id,
-                        text=ev.text or "",
+                        memory_id=ev_id,
+                        text=ev_text or "",
                         score=score,
-                        status=(ev.status.value if hasattr(ev.status, "value") else str(ev.status)),
-                        tag=ev.tag,
-                        metadata=ev.metadata or {},
+                        status=(ev_status.value if hasattr(ev_status, "value") else str(ev_status)),
+                        tag=ev_tag,
+                        metadata=ev_meta,
                         kind="event",
                     )
                 )

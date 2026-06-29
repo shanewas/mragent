@@ -40,7 +40,7 @@ import json
 import os
 import sys
 import time
-from typing import Optional
+from typing import Any, Dict, Optional
 
 import click
 
@@ -49,17 +49,21 @@ from ._version import __version__
 
 def _build_memory(ctx):
     """Construct a Memory from the click context."""
-    # Imported lazily so the CLI is responsive even if the LLM stack
-    # is mis-configured.
     from .api import Memory, MemoryConfig
 
-    cfg = MemoryConfig(
-        db_path=ctx.obj["db_path"],
-        llm_model=ctx.obj["llm_model"],
-        embeddings_model=ctx.obj["embedding_model"],
-        llm_api_key=os.environ.get(ctx.obj["llm_api_key_env"], "dummy"),
-        embeddings_backend=ctx.obj["embeddings_backend"],
-    )
+    kwargs: Dict[str, Any] = {
+        "db_path": ctx.obj["db_path"],
+        "embeddings_backend": ctx.obj["embeddings_backend"],
+        "llm_api_key_env": ctx.obj["llm_api_key_env"],
+    }
+    if ctx.obj["llm_model"]:
+        kwargs["llm_model"] = ctx.obj["llm_model"]
+    if ctx.obj["embedding_model"]:
+        kwargs["embeddings_model"] = ctx.obj["embedding_model"]
+    api_key = os.environ.get(ctx.obj["llm_api_key_env"])
+    if api_key:
+        kwargs["llm_api_key"] = api_key
+    cfg = MemoryConfig(**kwargs)
     return Memory(cfg)
 
 
