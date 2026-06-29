@@ -89,9 +89,11 @@ This is the gap A2's landscape brief identifies as unfilled by Mem0/Cognee/Graph
 | Embeddings | `text-embedding-3-small` default; swappable | Cheap, ubiquitous, deterministic |
 | LLM access | OpenAI-compatible (works for OpenRouter / Anthropic / local) | One client, many backends |
 | CLI | `mragent ingest` / `mragent query` / `mragent serve` | Scriptable from any agent |
-| MCP server | Built-in (`mragent serve --mcp`) | Drop-in for Claude Code / OpenCode / Hermes |
+| MCP server | Built-in (`mragent serve --mcp`) | Drop-in for **Claude Code, OpenCode, Hermes, Cursor, Continue, Goose, Windsurf, VS Code, Gemini CLI, ChatGPT** — same server |
 | Python API | `Memory` class with the 6 verbs | Portable everywhere |
-| Adapters | Claude Code, OpenCode, Hermes, LangGraph | Each is ~50 LOC |
+| Wedge adapter (Claude Code) | Built-in (`mragent mcp claude-code`) | Proof-of-pluggability claim |
+| Other adapters (OpenCode, Hermes, LangGraph) | Deferred to v0.2+ (community-contributed) | A1 wins — MCP server already covers them |
+| Benchmark harness | Deferred to `mragent-bench` (separate repo) | A-MEM anti-pattern |
 | License | MIT | Match Hermes/Memoripy vibe, no vendor pull |
 | Python | 3.10+ | Match modern LLM toolchain |
 
@@ -166,3 +168,22 @@ mragent/
 - Multi-user RBAC (single-process first; multi-user via Hermes plugin later)
 - Web UI (CLI + Python + MCP is the surface for v0.1)
 - Streaming tool calls (batch within round is fine)
+
+---
+
+## 9. Minority report — A1 minimalist counter-proposal
+
+The position paper [docs/POSITION-A1-MINIMAL-V0.1.md](docs/POSITION-A1-MINIMAL-V0.1.md)
+argues for the **smallest possible v0.1**: 10 Python files, ~700 LOC, three CLI
+commands (`init` / `ingest` / `query`), no MCP server, no adapters, no
+benchmarks in the main package, no Postgres storage. Adapters become separate
+opt-in packages (`mragent-mcp`, `mragent-hermes`, `mragent-langgraph`,
+`mragent-bench`) once the core stabilizes.
+
+The argument in one sentence: **Mem0 hit 60k stars by being a CLI + HTTP API +
+Python SDK with zero adapters in core. A-MEM stagnated because it tried to be
+a research repo and a library at the same time. The fastest path to adoption
+is the smallest possible core, not the broadest.**
+
+See position paper §7 for the proposed file tree, public API, and CLI surface
+if §3, §4, §7 above are rejected in favor of the minimalist position.
