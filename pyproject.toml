@@ -9,7 +9,7 @@ description = "Pluggable open-source agentic memory layer — MRAgent (arXiv:260
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "MRAgent-OSS Authors" }]
+authors = [{ name = "Shanewas Ahmed", email = "shanewasahmed@gmail.com" }]
 keywords = ["agent", "memory", "llm", "mcp", "long-term-memory", "rag"]
 classifiers = [
     "Development Status :: 3 - Alpha",
