@@ -1,11 +1,11 @@
 """Adapter shim: Track B's loop expects a ``plan()`` + ``complete()`` interface;
-Track A's :class:`mragent.llm.client.LLMClient` exposes ``chat(messages, tools)``
+Track A's :class:`mragent_oss.llm.client.LLMClient` exposes ``chat(messages, tools)``
 returning a :class:`ChatResponse`.
 
 :class:`LLMAdapter` wraps a Track A client and exposes both interfaces used by:
 
-- :class:`mragent.retrieve.loop.RetrievalLoop` (calls ``plan`` / ``complete``)
-- :class:`mragent.retrieve.answer.synthesize_answer` (calls ``complete``)
+- :class:`mragent_oss.retrieve.loop.RetrievalLoop` (calls ``plan`` / ``complete``)
+- :class:`mragent_oss.retrieve.answer.synthesize_answer` (calls ``complete``)
 
 If you want to plug in a non-Track-A LLM (raw OpenAI, Anthropic SDK, …), you
 only need to satisfy the ``plan`` / ``complete`` pair. The whole loop is
@@ -60,7 +60,7 @@ class LLMAdapter:
         # Lazy import so importing this module never fails on a partial install.
         self.client = client
         try:
-            from mragent.llm import prompts as _prompts  # type: ignore
+            from mragent_oss.llm import prompts as _prompts  # type: ignore
             self.prompts = _prompts
         except Exception:  # pragma: no cover - Track A still landing
             self.prompts = prompt_module  # type: ignore[assignment]

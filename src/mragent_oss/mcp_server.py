@@ -1,6 +1,6 @@
 """MCP (Model Context Protocol) stdio server for MRAgent-OSS.
 
-Exposes the 6 ``Memory`` verbs from :mod:`mragent.api` (Track A) plus a 7th
+Exposes the 6 ``Memory`` verbs from :mod:`mragent_oss.api` (Track A) plus a 7th
 high-level ``mragent_query`` that runs the full retrieval loop on a question.
 These 7 tools are the surface a host agent (Claude Code, OpenCode, Cursor,
 Continue, Goose, Windsurf, VS Code, Gemini CLI, ChatGPT desktop) sees when
@@ -40,33 +40,33 @@ from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import CallToolResult, TextContent, Tool
 
-# Local imports. Track A owns `mragent.api.Memory` and `mragent.llm.client.LLMClient`
-# and `mragent.core.embeddings.Embedding`. We import lazily inside ``_get_state``
+# Local imports. Track A owns `mragent_oss.api.Memory` and `mragent_oss.llm.client.LLMClient`
+# and `mragent_oss.core.embeddings.Embedding`. We import lazily inside ``_get_state``
 # so the server boots even if those modules are not present yet (Track A may
 # still be landing while we're testing).
 try:  # pragma: no cover - deferred import
-    from mragent.api import Memory as _MemoryCls  # type: ignore
+    from mragent_oss.api import Memory as _MemoryCls  # type: ignore
 except Exception:  # pragma: no cover
     _MemoryCls = None
 
 try:  # pragma: no cover - deferred import
-    from mragent.core.embeddings import Embedding as _EmbeddingCls  # type: ignore
+    from mragent_oss.core.embeddings import Embedding as _EmbeddingCls  # type: ignore
 except Exception:  # pragma: no cover
     _EmbeddingCls = None
 
 try:  # pragma: no cover - deferred import
-    from mragent.llm.client import LLMClient as _LLMCls  # type: ignore
+    from mragent_oss.llm.client import LLMClient as _LLMCls  # type: ignore
 except Exception:  # pragma: no cover
     _LLMCls = None
 
 try:  # pragma: no cover - deferred import
-    from mragent.core.graph import MemoryGraph as _GraphCls  # type: ignore
+    from mragent_oss.core.graph import MemoryGraph as _GraphCls  # type: ignore
 except Exception:  # pragma: no cover
     _GraphCls = None
 
 # Track B imports (we own these and they exist always)
-from mragent.retrieve.loop import RetrievalLoop
-from mragent.retrieve.tools import ToolBridge
+from mragent_oss.retrieve.loop import RetrievalLoop
+from mragent_oss.retrieve.tools import ToolBridge
 
 # ---------------------------------------------------------------------------
 # Logging — never to stdout
@@ -74,7 +74,7 @@ from mragent.retrieve.tools import ToolBridge
 
 
 def _setup_logging() -> logging.Logger:
-    logger = logging.getLogger("mragent.mcp_server")
+    logger = logging.getLogger("mragent_oss.mcp_server")
     if not logger.handlers:
         h = logging.StreamHandler(stream=sys.stderr)
         h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
@@ -124,7 +124,7 @@ class _ServerState:
             return self._memory
         if _MemoryCls is None:
             raise RuntimeError(
-                "mragent.api.Memory not importable yet. "
+                "mragent_oss.api.Memory not importable yet. "
                 "Track A still building. (srcdir=src/mragent/api.py)"
             )
         # Use positional + try/except to support both ``Memory(db_path=...)``
@@ -143,7 +143,7 @@ class _ServerState:
             return self._llm
         if _LLMCls is None:
             raise RuntimeError(
-                "mragent.llm.client.LLMClient not importable yet. "
+                "mragent_oss.llm.client.LLMClient not importable yet. "
                 "Track A still building. (srcdir=src/mragent/llm/client.py)"
             )
         kwargs: Dict[str, Any] = {"model": self.llm_model}
@@ -177,7 +177,7 @@ class _ServerState:
         if self._graph is not None:
             return self._graph
         if _GraphCls is None:
-            raise RuntimeError("mragent.core.graph.MemoryGraph not importable.")
+            raise RuntimeError("mragent_oss.core.graph.MemoryGraph not importable.")
         self._graph = _GraphCls()
         return self._graph
 
@@ -362,8 +362,8 @@ def create_server() -> Server:
                             "message": str(exc),
                             "hint": (
                                 "The mragent package is still being assembled. "
-                                "Track A's core modules (mragent.api, "
-                                "mragent.llm.client, mragent.core.embeddings) "
+                                "Track A's core modules (mragent_oss.api, "
+                                "mragent_oss.llm.client, mragent_oss.core.embeddings) "
                                 "are not yet available on this machine."
                             ),
                         }

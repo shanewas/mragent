@@ -5,12 +5,12 @@ MRAgent (arXiv:2606.06036).
 
 ## What's in this release
 
-- **CTC graph core** (`mragent.core.graph`) — `CueNode`, `EpisodicNode`,
+- **CTC graph core** (`mragent_oss.core.graph`) — `CueNode`, `EpisodicNode`,
   `SemanticNode`, `TopicNode`, `Link`, plus the `MemoryGraph` wrapper
   with all index dicts (`keys`, `episode_events`, `episode_links`,
   `key_to_values`, `event_to_keys`, `by_tag`, `by_key`, `tag_list`,
   `topic_dict`, `persona_list`, `topic_embeddings`).
-- **Three-verb + 3 verb lifecycle API** (`mragent.api.Memory`):
+- **Three-verb + 3 verb lifecycle API** (`mragent_oss.api.Memory`):
   `retain`, `recall`, `reflect`, `tentative`, `prune`, `promote`, `link`.
 - **Storage protocol** with two impls: `SQLiteStorage` (default, single
   file at `~/.mragent/store.db` or `$MRAGENT_DB_PATH`) and
@@ -18,24 +18,24 @@ MRAgent (arXiv:2606.06036).
 - **Embeddings protocol** with three backends: `OpenAIEmbeddings`,
   `LocalEmbeddings` (sentence-transformers, optional), and a
   `DeterministicEmbeddings` (test/CLI bootstrap).
-- **LLM client** (`mragent.llm.client`) — OpenAI-compatible, works for
+- **LLM client** (`mragent_oss.llm.client`) — OpenAI-compatible, works for
   OpenRouter, Anthropic via OpenRouter, and local vLLM.
 - **Three-stage ingestion pipeline** (REWRITE → EMBED → EXTRACT_KEYWORD)
   with per-stage file cache.
-- **Retrieval loop** (`mragent.retrieve.loop`) — the active
+- **Retrieval loop** (`mragent_oss.retrieve.loop`) — the active
   reconstruction loop with seed-pool extension on `query_event_keywords`
   and embedding rerank on `edges_by_tag` when match set > `RERANK_LIMIT=20`.
-- **Seven tools** (`mragent.retrieve.tools`): `edges_by_tag`,
+- **Seven tools** (`mragent_oss.retrieve.tools`): `edges_by_tag`,
   `query_conversation_time`, `query_event_keywords`, `query_event_context`,
   `query_personal_information`, `query_personal_aspect`, `query_topic_events`.
-- **MCP stdio server** (`mragent.mcp_server`) — exposes the 7 tools and
+- **MCP stdio server** (`mragent_oss.mcp_server`) — exposes the 7 tools and
   the 6 `Memory` verbs to any MCP-capable host: Claude Code, OpenCode,
   Cursor, Continue, Goose, Windsurf, VS Code, Gemini CLI, ChatGPT desktop.
-- **CLI** (`mragent.cli`): `init`, `ingest`, `query`, `serve`,
+- **CLI** (`mragent_oss.cli`): `init`, `ingest`, `query`, `serve`,
   `mcp serve`, `mcp claude-code`, `status`, `version`.
 - **HTTP server** (`mragent serve`) — FastAPI on port 8765 with
   `/health`, `/v1/retain`, `/v1/recall`, `/v1/reflect`, `/v1/query`.
-- **Claude Code wedge adapter** (`mragent.adapters.claude_code`) —
+- **Claude Code wedge adapter** (`mragent_oss.adapters.claude_code`) —
   prints the exact install recipe + JSON snippet for `.mcp.json`.
 - **Verbatim prompts** for REWRITE, EXTRACT_KEYWORD, EVENT_KEYWORDS,
   ANSWER_SORT, TOOL_CALL — all faithful to arxiv:2606.06036.
@@ -63,7 +63,7 @@ mragent mcp claude-code                          # print Claude Code install rec
 Or in Python:
 
 ```python
-from mragent import Memory, MemoryConfig
+from mragent_oss import Memory, MemoryConfig
 
 m = Memory(MemoryConfig(db_path="~/.mragent/store.db"))
 mid = m.retain("Nate won a goldfish at the fair.")

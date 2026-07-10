@@ -7,7 +7,7 @@ integer ids in the input sentence list.
 
 The signature is intentionally narrow: take a list of ``{"id", "text"}``
 dict, return a normalised dict with the shape documented in
-:data:`mragent.llm.prompts.REWRITE_SYSTEM_PROMPT`.
+:data:`mragent_oss.llm.prompts.REWRITE_SYSTEM_PROMPT`.
 """
 
 from __future__ import annotations

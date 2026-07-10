@@ -1,4 +1,4 @@
-"""LLM package — :mod:`mragent.llm`."""
+"""LLM package — :mod:`mragent_oss.llm`."""
 
 from .client import ChatResponse, LLMClient, TokenCounter, ToolCall
 

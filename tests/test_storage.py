@@ -5,8 +5,8 @@ import tempfile
 import numpy as np
 import pytest
 
-from mragent.core.graph import MemoryGraph, MemoryStatus
-from mragent.core.storage import MemoryStorage, SQLiteStorage, make_storage
+from mragent_oss.core.graph import MemoryGraph, MemoryStatus
+from mragent_oss.core.storage import MemoryStorage, SQLiteStorage, make_storage
 
 
 def test_memory_storage_roundtrip():

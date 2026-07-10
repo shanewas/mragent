@@ -4,7 +4,7 @@ Implements SPEC §2.3:
 
 - :func:`cosine_topk` — embedding cosine top-K (used during seed-pool
   construction and whenever ``edges_by_tag`` returns more than
-  :data:`mragent.retrieve.rerank.RERANK_LIMIT` items).
+  :data:`mragent_oss.retrieve.rerank.RERANK_LIMIT` items).
 - :func:`llm_rerank_events` — LLM-based re-ranking using the ANSWER_SORT_PROMPT.
   Falls back to cosine top-K if the LLM call returns malformed JSON or fails.
 
@@ -37,7 +37,7 @@ K_TOPIC: int = 8          # seed topic count
 class _RerankLLM(Protocol):
     """Just the surface `llm_rerank_events` needs.
 
-    Track A's ``mragent.llm.client.LLMClient`` conforms; tests pass a mock.
+    Track A's ``mragent_oss.llm.client.LLMClient`` conforms; tests pass a mock.
     """
 
     def complete(

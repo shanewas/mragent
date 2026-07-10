@@ -3,13 +3,14 @@ requires = ["hatchling>=1.18"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mragent"
+name = "mragent-oss"
 version = "0.1.0"
 description = "Pluggable open-source agentic memory layer — MRAgent (arXiv:2606.06036)"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Shanewas Ahmed", email = "shanewasahmed@gmail.com" }]
+maintainers = [{ name = "Shanewas Ahmed", email = "shanewasahmed@gmail.com" }]
 keywords = ["agent", "memory", "llm", "mcp", "long-term-memory", "rag"]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -20,6 +21,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
     "pydantic>=2.6",
@@ -43,13 +45,30 @@ local = [
 ]
 
 [project.scripts]
-mragent = "mragent.cli:cli"
+mragent = "mragent_oss.cli:cli"
 
 [project.urls]
-Homepage = "https://github.com/mragent-oss/mragent"
+Homepage = "https://github.com/shanewas/mragent"
+Source = "https://github.com/shanewas/mragent"
+Issues = "https://github.com/shanewas/mragent/issues"
+Changelog = "https://github.com/shanewas/mragent/blob/main/RELEASE_NOTES.md"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/mragent"]
+packages = ["src/mragent_oss"]
+include = [
+    "README.md",
+    "RELEASE_NOTES.md",
+    "LICENSE",
+]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/mragent_oss/**",
+    "README.md",
+    "RELEASE_NOTES.md",
+    "LICENSE",
+    "pyproject.toml",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

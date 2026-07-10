@@ -394,7 +394,7 @@ Verify: a fresh Hermes session retrieves a fact from the prior session via
 `mragent_recall` and Claude (in Hermes) sees it on the first turn.
 
 These three adapters exercise the entire product surface:
-- Python API (anything you can do from `import mragent; Memory()`)
+- Python API (anything you can do from `import mragent_oss; Memory()`)
 - MCP server (any MCP-native host — Cursor, Continue, Goose, Windsurf, VS Code for free)
 - CLI (`mragent ingest`, `mragent query`, `mragent serve`, `mragent bench`)
 - Hermes plugin hook (lifecycle integration)

@@ -1,6 +1,6 @@
 """Tests for the answer synthesis helper."""
-from mragent.retrieve.answer import synthesize_answer
-from mragent.retrieve.types import RetrievedEvent
+from mragent_oss.retrieve.answer import synthesize_answer
+from mragent_oss.retrieve.types import RetrievedEvent
 
 
 def _ev(text, eid="1"):

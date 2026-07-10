@@ -323,7 +323,7 @@ class Memory:
     def reflect(self, query: str, k: Optional[int] = None) -> str:
         """Recall memories and synthesize an answer with the LLM.
 
-        Uses :py:data:`mragent.llm.prompts.ANSWER_SORT_PROMPT`. Returns
+        Uses :py:data:`mragent_oss.llm.prompts.ANSWER_SORT_PROMPT`. Returns
         the answer text or ``"I don't know"`` if the recall is empty.
         """
         k = k or self.config.recall_default_k

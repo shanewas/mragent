@@ -1,7 +1,7 @@
 """Tests for the CLI."""
 from click.testing import CliRunner
 
-from mragent.cli import cli
+from mragent_oss.cli import cli
 
 
 def test_cli_help():

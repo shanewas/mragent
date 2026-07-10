@@ -4,7 +4,7 @@ import tempfile
 
 import pytest
 
-from mragent import Memory, MemoryConfig, MemoryHit
+from mragent_oss import Memory, MemoryConfig, MemoryHit
 
 
 @pytest.fixture

@@ -52,7 +52,7 @@ Restart Claude Code — 7 mragent tools light up:
 ## Python API
 
 ```python
-from mragent import Memory, MemoryConfig
+from mragent_oss import Memory, MemoryConfig
 
 m = Memory(MemoryConfig(db_path="~/.mragent/store.db"))
 mid = m.retain("Nate won a goldfish at the fair.")

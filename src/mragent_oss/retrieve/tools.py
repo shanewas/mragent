@@ -19,7 +19,7 @@ Storage adapter
 The :class:`MemoryGraphProtocol` is a :pep:`544` Protocol that mirrors the
 ``MemoryGraph`` API Track A ships (per ``core/graph.py``). Tools only need
 read access — never mutate the graph. ``recall``/``retain`` flows live in
-``mragent.api``.
+``mragent_oss.api``.
 """
 
 from __future__ import annotations

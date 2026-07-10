@@ -1,7 +1,7 @@
 """Shared dataclasses for the retrieval subsystem.
 
-These are imported by :mod:`mragent.retrieve.loop`, :mod:`mragent.retrieve.tools`,
-and :mod:`mragent.retrieve.answer`, so they live in their own module to dodge
+These are imported by :mod:`mragent_oss.retrieve.loop`, :mod:`mragent_oss.retrieve.tools`,
+and :mod:`mragent_oss.retrieve.answer`, so they live in their own module to dodge
 circular imports.
 """
 

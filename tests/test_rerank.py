@@ -1,7 +1,7 @@
 """Tests for the rerank primitives."""
 import numpy as np
 
-from mragent.retrieve.rerank import cosine_topk
+from mragent_oss.retrieve.rerank import cosine_topk
 
 
 def test_cosine_topk_basic():

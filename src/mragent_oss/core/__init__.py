@@ -1,6 +1,6 @@
 """Core domain types and the CTC graph wrapper.
 
-Public re-exports for the :mod:`mragent.core` namespace.
+Public re-exports for the :mod:`mragent_oss.core` namespace.
 """
 
 from .embeddings import (

@@ -30,7 +30,7 @@ matrix before you find the memory engine.
 
 The lesson for us: **the moment we put `bench/` and `mcp_server.py` and four
 adapters in the main package, we have started down that road.** The Python
-import path `import mragent` should not pull in MCP, LangGraph, Claude Code, or
+import path `import mragent_oss` should not pull in MCP, LangGraph, Claude Code, or
 LoCoMo data files. Period.
 
 ### A-MEM: died at the intersection of "research repo" and "library"
@@ -118,7 +118,7 @@ framework version trains *and* not couple to them. Pick one:
 - **(A) Ship adapters →** declare them as extras, accept the version-pin tax,
   accept the issue traffic, accept that "pluggable" means "pluggable if you use
   one of the four frameworks we like."
-- **(B) Ship a library →** make `import mragent; mragent.Memory(...)` work
+- **(B) Ship a library →** make `import mragent_oss; mragent.Memory(...)` work
   anywhere Python runs. Frameworks integrate in 30 lines via a generic
   `tools=` interface (the existing retrieval loop already exposes this via its
   tool-calling agent). Adapters become user-contributed.
@@ -156,7 +156,7 @@ Adding MCP to v0.1 is the single highest-cost, lowest-reward item in SPEC.md.
   OpenCode has OpenAPI-shaped tool registration. LangGraph has `BaseTool`.
 
 Every one of those frameworks can call a Python function. Our retrieval loop
-*is* a Python function. They don't need MCP. They need `from mragent import
+*is* a Python function. They don't need MCP. They need `from mragent_oss import
 Memory`. **MCP is one of five tool-call protocols** in active use today (MCP,
 OpenAI function-calling, LangChain tools, Hermes native, raw HTTP). We are not
 going to ship adapters for all five. Why is this one special?
@@ -318,7 +318,7 @@ LangGraph. No Claude Code. No LoCoMo. No Postgres. No benchmark harness.
 ### 7.2 Public API
 
 ```python
-from mragent import Memory
+from mragent_oss import Memory
 
 m = Memory.open("~/.mragent/store.db")   # SQLite default, zero config
 m.retain(dialogue, role="user")           # runs REWRITE + EMBED + EXTRACT_KEYWORD

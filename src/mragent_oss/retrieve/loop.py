@@ -49,7 +49,7 @@ class _EmbeddingClient(Protocol):
 
 
 class _LLMPlanCall(Protocol):
-    """Surface the loop needs from :class:`mragent.retrieve.llm_adapter.LLMAdapter`."""
+    """Surface the loop needs from :class:`mragent_oss.retrieve.llm_adapter.LLMAdapter`."""
 
     def plan(
         self,

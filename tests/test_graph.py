@@ -1,5 +1,5 @@
 """Tests for the CTC graph core — only the API that works on the in-memory dict form."""
-from mragent.core.graph import MemoryGraph, MemoryStatus
+from mragent_oss.core.graph import MemoryGraph, MemoryStatus
 
 
 def test_add_event_returns_id():

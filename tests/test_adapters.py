@@ -1,5 +1,5 @@
 """Tests for the Claude Code adapter."""
-from mragent.adapters import claude_code
+from mragent_oss.adapters import claude_code
 
 
 def test_get_install_snippet():

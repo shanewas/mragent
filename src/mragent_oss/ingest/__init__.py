@@ -1,4 +1,4 @@
-"""Ingestion package — :mod:`mragent.ingest`."""
+"""Ingestion package — :mod:`mragent_oss.ingest`."""
 
 from .pipeline import IngestionPipeline
 from .rewriter import rewrite_dialogue
